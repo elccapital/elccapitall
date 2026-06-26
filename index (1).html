@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>elccapital — Dokumentenservice</title>
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #fff;
+      color: #000;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+    }
+
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #000;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: opacity 0.25s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.45;
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 7rem 3rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      color: #aaa;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 60px;
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7rem 3rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7.5vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      color: #666;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      padding: 1rem 2.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid #000;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #fff;
+      color: #000;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    /* ── LEISTUNGEN (SERVICES) ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      border: 1px solid #000;
+      border-radius: 20px;
+      padding: 2.8rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 300px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    .service-number {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: #bbb;
+      margin-bottom: 2rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #666;
+      margin-top: auto;
+    }
+
+    /* ── PREISE (PRICING) ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .price-col {
+      border: 1px solid #000;
+      border-radius: 20px;
+      padding: 2.8rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 360px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .price-col:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    .price-col.featured {
+      background: #000;
+      color: #fff;
+      transform: scale(1.03);
+    }
+
+    .price-col.featured:hover {
+      transform: scale(1.03) translateY(-4px);
+      box-shadow: 0 16px 50px rgba(0,0,0,0.18);
+    }
+
+    .price-tier {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .price-col.featured .price-tier {
+      color: #999;
+    }
+
+    .price-amount {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .price-unit {
+      font-size: 1.5rem;
+      font-weight: 400;
+    }
+
+    .price-desc {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    .price-col.featured .price-desc {
+      color: #aaa;
+    }
+
+    .price-detail {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      margin-top: auto;
+      padding-top: 2rem;
+      border-top: 1px solid #ddd;
+    }
+
+    .price-col.featured .price-detail {
+      border-top-color: #333;
+    }
+
+    /* ── TRUST BADGES ── */
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 3rem 3rem;
+      border-bottom: 1px solid #e0e0e0;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      text-align: center;
+    }
+
+    .trust-number {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .trust-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999;
+      margin-top: 0.4rem;
+    }
+
+    /* ── UEBER MICH (ABOUT) ── */
+    .about-content {
+      max-width: 680px;
+    }
+
+    .about-content blockquote {
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+    }
+
+    .about-content .about-signature {
+      margin-top: 2.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: lowercase;
+      color: #aaa;
+    }
+
+    /* ── KONTAKT (CONTACT) ── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .contact-heading h2 {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .contact-heading p {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .form-group {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 1rem;
+      background: transparent;
+      color: #000;
+      resize: none;
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #ccc;
+    }
+
+    .contact-form .btn {
+      margin-top: 2.5rem;
+      align-self: flex-start;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: #aaa;
+    }
+
+    footer .footer-logo {
+      font-weight: 800;
+      color: #000;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 1.5rem; }
+      .hero { padding: 5rem 1.5rem; }
+      .services-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .price-col.featured {
+        transform: scale(1);
+      }
+      .price-col.featured:hover {
+        transform: translateY(-4px);
+      }
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .trust-bar {
+        gap: 2rem;
+        padding: 2.5rem 1.5rem;
+      }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">elccapital</div>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#preise">Preise</a></li>
+      <li><a href="#ueber">Über mich</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="fade-in">Professionelle Dokumente.<br>In Minuten.</h1>
+    <p class="fade-in">Wir erstellen Angebote, Briefe und Verträge für dein Business — schnell, günstig und zuverlässig.</p>
+    <a href="#kontakt" class="btn fade-in">Jetzt anfragen</a>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item fade-in">
+      <div class="trust-number">500+</div>
+      <div class="trust-label">Dokumente erstellt</div>
+    </div>
+    <div class="trust-item fade-in">
+      <div class="trust-number">98%</div>
+      <div class="trust-label">Zufriedenheit</div>
+    </div>
+    <div class="trust-item fade-in">
+      <div class="trust-number">24h</div>
+      <div class="trust-label">Lieferzeit</div>
+    </div>
+    <div class="trust-item fade-in">
+      <div class="trust-number">150+</div>
+      <div class="trust-label">Kunden</div>
+    </div>
+  </div>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen">
+    <div class="section-label fade-in">Leistungen</div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div>
+          <div class="service-number">01</div>
+          <h3>Angebote &amp; Rechnungen erstellen</h3>
+        </div>
+        <p>Professionelle Angebote und Rechnungen, die überzeugen — klar strukturiert und sofort einsatzbereit.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div>
+          <div class="service-number">02</div>
+          <h3>Verträge &amp; Briefe verfassen</h3>
+        </div>
+        <p>Rechtssichere Verträge und formelle Geschäftsbriefe — präzise formuliert nach deinen Vorgaben.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div>
+          <div class="service-number">03</div>
+          <h3>Dokumente zusammen&shy;fassen &amp; überarbeiten</h3>
+        </div>
+        <p>Bestehende Texte auf den Punkt gebracht oder stilistisch überarbeitet — schnell und zuverlässig.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREISE -->
+  <section id="preise">
+    <div class="section-label fade-in">Preise</div>
+    <div class="pricing-grid">
+      <div class="price-col fade-in">
+        <div class="price-tier">Basic</div>
+        <div class="price-amount">15<span class="price-unit"> €</span></div>
+        <div class="price-desc">ab / Dokument</div>
+        <div class="price-detail">
+          1 Dokument<br>
+          Standardformat<br>
+          Lieferung in 24h
+        </div>
+      </div>
+      <div class="price-col featured fade-in">
+        <div class="price-tier">Standard</div>
+        <div class="price-amount">40<span class="price-unit"> €</span></div>
+        <div class="price-desc">ab / Paket</div>
+        <div class="price-detail">
+          5 Dokumente<br>
+          Individuelle Anpassung<br>
+          Prioritäts-Support
+        </div>
+      </div>
+      <div class="price-col fade-in">
+        <div class="price-tier">Business</div>
+        <div class="price-amount">120<span class="price-unit"> €</span></div>
+        <div class="price-desc">ab / Monat</div>
+        <div class="price-detail">
+          Monatliches Paket<br>
+          Unbegrenzte Revisionen<br>
+          Persönlicher Ansprechpartner
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER MICH -->
+  <section id="ueber">
+    <div class="section-label fade-in">Über mich</div>
+    <div class="about-content fade-in">
+      <blockquote>
+        „Ich helfe kleinen Unternehmen, Zeit zu sparen — mit schnellen, professionellen Dokumenten zu fairen Preisen."
+      </blockquote>
+      <div class="about-signature">— elccapital</div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="section-label fade-in">Kontakt</div>
+    <div class="contact-layout">
+      <div class="contact-heading fade-in">
+        <h2>Schreiben<br>Sie uns.</h2>
+        <p>Wir melden uns innerhalb von 24 Stunden bei Ihnen zurück.</p>
+      </div>
+      <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Ihr vollständiger Name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" name="email" placeholder="ihre@email.de" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Nachricht</label>
+          <textarea id="message" name="message" placeholder="Wie können wir Ihnen helfen?" required></textarea>
+        </div>
+        <button type="submit" class="btn">Nachricht senden</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">elccapital</span>
+    <span>© 2026 — Alle Rechte vorbehalten</span>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+    // Form submit handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn');
+      btn.textContent = 'GESENDET';
+      btn.style.background = '#fff';
+      btn.style.color = '#000';
+      setTimeout(() => {
+        btn.textContent = 'NACHRICHT SENDEN';
+        btn.style.background = '#000';
+        btn.style.color = '#fff';
+        e.target.reset();
+      }, 2500);
+    }
+  </script>
+
+</body>
+</html>
